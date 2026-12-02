@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sahro Code — сайты-визитки, Telegram-боты и автоматизация в Ташкенте</title>
+  <meta name="description" content="Sahro Code: сайты-визитки, Telegram-боты и автоматизация для малого бизнеса в Ташкенте. Сначала бесплатный пример.">
+  <meta name="theme-color" content="#0a0b0f">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="images/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <script>document.documentElement.classList.add("js");</script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sahro Code">
+  <meta property="og:title" content="Sahro Code — сайты-визитки, Telegram-боты и автоматизация">
+  <meta property="og:description" content="Для малого бизнеса в Ташкенте. Сначала бесплатный пример.">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="uz_UZ">
+  <!-- TODO: og:url — адрес сайта после выкладки (например, https://USERNAME.github.io/REPO/) -->
+  <!-- TODO: og:image — картинка images/og-image.png (1200×630) готова; нужен полный адрес после выкладки: https://ДОМЕН/images/og-image.png -->
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container header__row">
+    <a class="logo" href="#top" aria-label="Sahro Code">
+      <img class="logo__mark" src="images/logo-sc.png" width="32" height="32" alt="">
+      <span class="logo__name">Sahro Code</span>
+    </a>
+    <div class="header__actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" class="lang__btn" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" class="lang__btn" data-lang="uz" aria-pressed="false">UZ</button>
+      </div>
+      <a class="btn btn--small header__tg" data-tg href="https://t.me/GhostXOrder" data-i18n="nav.cta" rel="noopener">Telegram</a>
+    </div>
+  </div>
+</header>
+
+<!-- Фон: «нейроны» по бокам (только широкие экраны, чисто декор). -->
+<canvas class="neurons neurons--left" id="neurons-left" aria-hidden="true"></canvas>
+<canvas class="neurons neurons--right" id="neurons-right" aria-hidden="true"></canvas>
+
+<!-- Боковые колонки: видны только на широких экранах. Левая — для стиля, правая — навигация по секциям. -->
+<div class="rail rail--left" aria-hidden="true">
+  <span class="rail__brand" data-i18n="rail.brand">Sahro Code · Ташкент</span>
+  <span class="rail__line"></span>
+  <span class="chip chip--cyan">HTML</span>
+  <span class="chip chip--yellow">CSS</span>
+  <span class="chip chip--brown">JS</span>
+</div>
+<nav class="rail rail--right" aria-label="Секции" data-i18n-aria="rail.label">
+  <a class="rail__link" href="#services" data-i18n="rail.services">Услуги</a>
+  <a class="rail__link" href="#pricing" data-i18n="rail.pricing">Цены</a>
+  <a class="rail__link" href="#process" data-i18n="rail.process">Процесс</a>
+  <a class="rail__link" href="#works" data-i18n="rail.works">Работы</a>
+  <a class="rail__link" href="#faq" data-i18n="rail.faq">FAQ</a>
+  <a class="rail__link" href="#contacts" data-i18n="rail.contacts">Контакты</a>
+</nav>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <p class="eyebrow" data-i18n="hero.eyebrow">IT-студия · Ташкент</p>
+        <h1 data-i18n="hero.title">Сайты, Telegram-боты и автоматизация</h1>
+        <p class="hero__lead" data-i18n="hero.lead">Делаю то, что приносит заявки и экономит время. Сначала бесплатный пример под вашу задачу, потом решаете, продолжать ли.</p>
+        <div class="hero__cta">
+          <a class="btn" data-tg href="https://t.me/GhostXOrder" rel="noopener" data-i18n="cta.write">Написать в Telegram</a>
+          <p class="hero__note" data-i18n="price.note">Цены ниже, точная стоимость по задаче</p>
+        </div>
+      </div>
+      <div class="hero__visual">
+      <!-- Чипы: короткие правдивые метки. На компьютере плавают вокруг «терминала», на телефоне — строка под текстом. -->
+      <ul class="chips" aria-label="Sahro Code">
+        <li class="chip chip--cyan chip--a" data-i18n="chip.sites">Сайты</li>
+        <li class="chip chip--yellow chip--b" data-i18n="chip.bots">Telegram-боты</li>
+        <li class="chip chip--brown chip--c" data-i18n="chip.auto">Автоматизация</li>
+        <li class="chip chip--cyan chip--d" data-i18n="chip.lang">RU / UZ</li>
+        <li class="chip chip--yellow chip--e" data-i18n="chip.city">Ташкент</li>
+        <li class="chip chip--brown chip--f" data-i18n="chip.free">Бесплатный пример</li>
+      </ul>
+      <!-- Декоративное окно «терминала»: только для стиля, не несёт фактов. Скрыто на телефоне. -->
+      <div class="terminal" aria-hidden="true">
+        <div class="terminal__bar"><i></i><i></i><i></i><span>sahro-code.js</span></div>
+<pre class="terminal__body"><span class="c-k">const</span> studio = <span class="c-s">"Sahro Code"</span>;
+<span class="c-k">const</span> city = <span class="c-s">"Tashkent"</span>;
+
+studio.<span class="c-f">make</span>([
+  <span class="c-s">"site"</span>,
+  <span class="c-s">"telegram-bot"</span>,
+  <span class="c-s">"automation"</span>
+]);<span class="terminal__cursor"></span></pre>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="container">
+      <h2 id="services-title" data-i18n="services.title">Что делаю</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="card__top"><span class="card__num" aria-hidden="true">01</span>
+            <svg class="card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M7 13h6M7 16h10"/></svg></div>
+          <h3 data-i18n="services.site.title">Сайты-визитки</h3>
+          <p data-i18n="services.site.text">Одна страница: чем вы занимаетесь и как с вами связаться. Нормально открывается на телефоне.</p>
+        </article>
+        <article class="card">
+          <div class="card__top"><span class="card__num" aria-hidden="true">02</span>
+            <svg class="card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></div>
+          <h3 data-i18n="services.bot.title">Telegram-боты</h3>
+          <p data-i18n="services.bot.text">Бот принимает заявки, отвечает на частые вопросы и передаёт вам готовое обращение.</p>
+        </article>
+        <article class="card">
+          <div class="card__top"><span class="card__num" aria-hidden="true">03</span>
+            <svg class="card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
+          <h3 data-i18n="services.auto.title">Автоматизация</h3>
+          <p data-i18n="services.auto.text">Убираю ручную рутину: перенос данных, уведомления, сбор заявок в одном месте.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TODO: проверить узбекский перевод цен и описаний (js/main.js, ключи pricing.*) -->
+  <!-- TODO: описания у «Бот с записью и админкой», «Автоматизация бизнеса», «Поддержка сайта» написаны мной по смыслу названий — проверить -->
+  <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
+    <div class="container">
+      <h2 id="pricing-title" data-i18n="pricing.title">Цены</h2>
+      <div class="pricing__list" id="pricing-list"></div>
+      <div class="pricing__foot">
+        <p class="pricing__note" data-i18n="pricing.note">Точная стоимость зависит от задачи. Предоплата 50%. Домен и хостинг оплачиваются отдельно.</p>
+        <a class="btn" data-tg href="https://t.me/GhostXOrder" rel="noopener" data-i18n="pricing.cta">Обсудить в Telegram</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="process" aria-labelledby="process-title">
+    <div class="container">
+      <h2 id="process-title" data-i18n="process.title">Как работаем</h2>
+      <ol class="steps">
+        <li>
+          <h3 data-i18n="process.s1.title">Задача</h3>
+          <p data-i18n="process.s1.text">Вы пишете, что нужно. Я задаю уточняющие вопросы.</p>
+        </li>
+        <li>
+          <h3 data-i18n="process.s2.title">Бесплатный пример</h3>
+          <p data-i18n="process.s2.text">Показываю пример под вашу задачу. Он ни к чему не обязывает.</p>
+        </li>
+        <li>
+          <h3 data-i18n="process.s3.title">Правки</h3>
+          <p data-i18n="process.s3.text">Вы говорите, что поменять, я вношу правки.</p>
+        </li>
+        <li>
+          <h3 data-i18n="process.s4.title">Запуск</h3>
+          <p data-i18n="process.s4.text">Запускаю и показываю, как этим пользоваться.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="works" aria-labelledby="works-title">
+    <div class="container">
+      <h2 id="works-title" data-i18n="works.title">Примеры работ</h2>
+      <div class="cards cards--two">
+        <!-- TODO: проверить узбекский текст карточки (ключи works.xxxx.* в js/main.js) -->
+        <article class="work">
+          <img class="work__shot" src="images/xxxx-redline.jpg" width="800" height="506" loading="lazy" alt="Главный экран демо-сайта детейлинг-студии XXXX Redline Detailing">
+          <h3 data-i18n="works.xxxx.title">XXXX Redline Detailing</h3>
+          <p data-i18n="works.xxxx.text">Демо-концепт сайта детейлинг-студии: услуги, этапы работы, форма заявки.</p>
+          <a class="work__btn" data-work="xxxx" href="https://navy-coder.github.io/xxxx/" target="_blank" rel="noopener" data-i18n="works.xxxx.cta">Смотреть сайт</a>
+        </article>
+        <!-- TODO: проверить узбекский текст карточки (ключи works.coffee.* в js/main.js) -->
+        <article class="work">
+          <img class="work__shot" src="images/xxxx-coffee.jpg" width="800" height="506" loading="lazy" alt="Главный экран демо-сайта кофейни XXXX Coffee">
+          <h3 data-i18n="works.coffee.title">XXXX Coffee</h3>
+          <p data-i18n="works.coffee.text">Демо-сайт кофейни: меню, история, контакты и форма сообщения.</p>
+          <a class="work__btn" data-work="coffee" href="https://navy-coder.github.io/xxxxcoffie/" target="_blank" rel="noopener" data-i18n="works.xxxx.cta">Смотреть сайт</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="faq" aria-labelledby="faq-title">
+    <div class="container container--narrow">
+      <h2 id="faq-title" data-i18n="faq.title">Частые вопросы</h2>
+      <details class="faq">
+        <summary data-i18n="faq.q1">Сколько это стоит?</summary>
+        <p data-i18n="faq.a1">Ориентиры — в разделе «Цены». Точную стоимость называю после обсуждения задачи.</p>
+      </details>
+      <details class="faq">
+        <summary data-i18n="faq.q2">Сколько времени займёт работа?</summary>
+        <!-- TODO: если есть типичные сроки (сайт, бот) — указать их здесь -->
+        <p data-i18n="faq.a2">Срок зависит от задачи. Назову его, когда пойму, что именно нужно.</p>
+      </details>
+      <details class="faq">
+        <summary data-i18n="faq.q3">Что нужно от меня?</summary>
+        <p data-i18n="faq.a3">Рассказать о своём деле и о том, что хотите получить. Остальное уточним в переписке.</p>
+      </details>
+      <details class="faq">
+        <summary data-i18n="faq.q4">А если пример не подойдёт?</summary>
+        <p data-i18n="faq.a4">Пример бесплатный и ни к чему не обязывает. Не подошло — просто скажете.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="section contact" id="contacts" aria-labelledby="contacts-title">
+    <div class="container container--narrow contact__box">
+      <img class="contact__logo" src="images/logo-wide.png" width="1100" height="319" loading="lazy" alt="Sahro Code Studio">
+      <h2 id="contacts-title" data-i18n="contacts.title">Напишите в Telegram и расскажите о своей задаче</h2>
+      <p data-i18n="contacts.text">Напишите в Telegram одним сообщением, что нужно. Отвечу и предложу, с чего начать.</p>
+      <a class="btn" data-tg href="https://t.me/GhostXOrder" rel="noopener" data-i18n="cta.write">Написать в Telegram</a>
+      <!-- TODO: добавить другие контакты (телефон, Instagram, e-mail), если нужны -->
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__row">
+    <span>© <span id="year">2026</span> <span data-brand>Sahro Code</span></span>
+    <span data-i18n="footer.city">Ташкент, Узбекистан</span>
+  </div>
+</footer>
+
+<a class="fab" data-tg href="https://t.me/GhostXOrder" rel="noopener" data-i18n="cta.write">Написать в Telegram</a>
+
+<script src="js/main.js"></script>
+<script src="js/neurons.js" defer></script>
+</body>
+</html>
